@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Archivo de construcción Ant para Apache NetBeans -->
+<project name="InventarioUPN" default="run" basedir=".">
+
+    <description>Sistema de Control de Inventarios - UPN T2 2026</description>
+
+    <!-- Propiedades del proyecto -->
+    <property name="src.dir"     value="src"/>
+    <property name="build.dir"   value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="dist.dir"    value="dist"/>
+    <property name="main.class"  value="Main"/>
+
+    <!-- Limpia los archivos compilados -->
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <!-- Compila todos los fuentes Java -->
+    <target name="compile" depends="clean">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${src.dir}"
+               destdir="${classes.dir}"
+               includeantruntime="false"
+               encoding="UTF-8">
+        </javac>
+    </target>
+
+    <!-- Crea el JAR ejecutable -->
+    <target name="jar" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.dir}/InventarioUPN.jar" basedir="${classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <!-- Ejecuta la aplicación -->
+    <target name="run" depends="jar">
+        <java jar="${dist.dir}/InventarioUPN.jar" fork="true"/>
+    </target>
+
+</project>

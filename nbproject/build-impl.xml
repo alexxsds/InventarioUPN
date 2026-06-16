@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+*** ARCHIVO GENERADO POR NETBEANS - NO EDITAR MANUALMENTE ***
+-->
+<project name="InventarioUPN-impl" basedir="..">
+    <import file="build.xml"/>
+</project>
